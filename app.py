@@ -10,7 +10,7 @@ from sections.overview import render_overview
 from sections.data_exploration import render_data_exploration
 from sections.pca_analysis import render_pca_analysis
 from sections.linear_regression import render_linear_regression
-from sections.confidence_intervals import render_confidence_intervals
+from sections.multiple_linear_regression import render_multiple_linear_regression
 from sections.conclusion import render_conclusion
 
 
@@ -99,7 +99,7 @@ with st.sidebar:
     section = st.radio(
         "Go to section:",
         ["🏠 Overview", "📈 Data exploration - descriptive statistics", "🔗 Correlations - PCA",
-            "📉 Linear regression", "🎯 Confidence Intervals", "📋 Conlusion"]
+            "📉 Linear regression", "🎯 Multiple linear regression", "📋 Conlusion"]
     )
     st.markdown("---")
     st.markdown("### 📁 Dataset Info")
@@ -128,8 +128,8 @@ elif section == "🔗 Correlations - PCA":
 elif section == "📉 Linear regression":
     render_linear_regression(prostate)
 
-elif section == "🎯 Confidence Intervals":
-    render_confidence_intervals(prostate)
+elif section == "🎯 Multiple linear regression":
+    render_multiple_linear_regression(prostate)
 
 elif section == "📋 Conlusion":
     render_conclusion(prostate)

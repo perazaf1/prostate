@@ -4,7 +4,7 @@ Confidence intervals section (to be implemented).
 import streamlit as st
 
 
-def render_confidence_intervals(prostate):
+def render_multiple_linear_regression(prostate):
     """
     Render the confidence intervals section.
 
