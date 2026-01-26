@@ -24,7 +24,7 @@ def render_conclusion(prostate):
                 unsafe_allow_html=True)
 
     st.markdown("""
-    This project analyzed **prostate cancer data from 81 patients** to understand
+    This project analyzed **prostate cancer data from 80 patients** to understand
     the factors influencing **PSA levels** (Prostate-Specific Antigen).
     """)
 
@@ -156,7 +156,7 @@ def render_conclusion(prostate):
     st.markdown("### ⚠️ Limitations")
 
     st.markdown("""
-    - **Small sample size** (81 patients) - limits generalizability
+    - **Small sample size** (80 patients) - limits generalizability
     - **Cross-sectional data** - no temporal information
     - **Model validation needed** - should be tested on independent data
     - **Additional factors** - other variables (genetics, lifestyle) not included
