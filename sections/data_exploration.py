@@ -27,7 +27,7 @@ def render_data_exploration(prostate):
 
     st.markdown("### Statistical Summary")
     st.dataframe(prostate.describe().style.background_gradient(
-        cmap='RdYlGn'), width='stretch')
+        cmap='RdYlGn'), use_container_width=True)
     st.markdown("---")
 
     # ============= HISTOGRAMS =============
