@@ -33,7 +33,7 @@ def render_linear_regression(prostate):
     st.markdown('<h2 class="section-header">Theoretical Question: Coefficient of Determination R²</h2>',
                 unsafe_allow_html=True)
 
-    with st.expander("📚 View theoretical explanation of R²", expanded=True):
+    with st.expander("View theoretical explanation of R²", expanded=True):
         st.markdown("""
         #### Interpretation of the Coefficient of Determination R²
 
@@ -103,7 +103,7 @@ def render_linear_regression(prostate):
     st.markdown('<h2 class="section-header">2.4.1 Simple Linear Regression</h2>',
                 unsafe_allow_html=True)
 
-    st.markdown("### 📊 Correlation Analysis")
+    st.markdown("### Correlation Analysis")
     st.caption("Identifying the variable most correlated with lpsa")
 
     # Calculate correlations with lpsa
@@ -126,7 +126,7 @@ def render_linear_regression(prostate):
     styled_corr = corr_df[['correlation', 'p_value']].style.format({
         'correlation': '{:.4f}',
         'p_value': '{:.4e}'
-    }).background_gradient(cmap='RdYlGn', subset=['correlation'], vmin=-1, vmax=1)
+    })
 
     st.dataframe(styled_corr, use_container_width=True)
 
@@ -174,7 +174,7 @@ def render_linear_regression(prostate):
     st.markdown("---")
 
     # ============= SIMPLE LINEAR REGRESSION =============
-    st.markdown(f"### 📈 Simple Linear Regression: lpsa ~ {most_corr_var}")
+    st.markdown(f"### Simple Linear Regression: lpsa ~ {most_corr_var}")
 
     st.markdown(f"""
     We fit the following model:
@@ -228,7 +228,7 @@ def render_linear_regression(prostate):
     ci_upper = beta_1 + t_critical * se_beta_1
 
     # Display results
-    st.markdown("#### 📊 Model Results")
+    st.markdown("#### Model Results")
 
     col1, col2, col3 = st.columns(3)
 
@@ -242,7 +242,7 @@ def render_linear_regression(prostate):
     st.markdown("---")
 
     # ============= DETAILED ANSWERS =============
-    st.markdown("### 📝 Detailed Answers to Questions")
+    st.markdown("### Detailed Answers to Questions")
 
     # Question 1
     with st.expander("**Question 1: Most correlated variable and correlation coefficient**", expanded=True):
@@ -351,25 +351,25 @@ def render_linear_regression(prostate):
             st.success(f"""
             The p-value ({p_value_beta_1:.4e}) is **extremely low** (< 0.001).
 
-            ➜ We **reject H₀** at the 5% level (and even 0.1%).
+            -> We **reject H₀** at the 5% level (and even 0.1%).
 
-            ➜ **Conclusion: β₁ is significantly different from zero.**
+            -> **Conclusion: β₁ is significantly different from zero.**
             """)
         elif p_value_beta_1 < 0.05:
             st.success(f"""
             The p-value ({p_value_beta_1:.4f}) is **less than 0.05**.
 
-            ➜ We **reject H₀** at the 5% level.
+            -> We **reject H₀** at the 5% level.
 
-            ➜ **Conclusion: β₁ is significantly different from zero.**
+            -> **Conclusion: β₁ is significantly different from zero.**
             """)
         else:
             st.warning(f"""
             The p-value ({p_value_beta_1:.4f}) is **greater than 0.05**.
 
-            ➜ We **cannot reject H₀** at the 5% level.
+            -> We **cannot reject H₀** at the 5% level.
 
-            ➜ **Conclusion: β₁ is not significantly different from zero.**
+            -> **Conclusion: β₁ is not significantly different from zero.**
             """)
 
         st.markdown(f"""
@@ -403,21 +403,21 @@ def render_linear_regression(prostate):
 
         if r_squared > 0.7:
             st.success("""
-            ✅ **Good quality model**
+**Good quality model**
 
             With an R² greater than 0.70, the model has **good predictive power**.
             The explanatory variable captures a significant portion of the variance in lpsa.
             """)
         elif r_squared > 0.5:
             st.info("""
-            ✓ **Acceptable model**
+**Acceptable model**
 
             With an R² between 0.50 and 0.70, the model has **moderate predictive power**.
             There is a significant linear relationship, but other factors influence lpsa.
             """)
         else:
             st.warning("""
-            ⚠ **Limited model**
+**Limited model**
 
             With an R² below 0.50, the model has **limited predictive power**.
             Although the relationship is significant, the simple model is not sufficient.
@@ -443,7 +443,7 @@ def render_linear_regression(prostate):
     st.markdown("---")
 
     # ============= VISUALIZATIONS =============
-    st.markdown("### 📊 Visualizations")
+    st.markdown("### Visualizations")
 
     # Create figure with subplots
     fig = plt.figure(figsize=(15, 10), facecolor='#FAFAFA')
@@ -513,7 +513,7 @@ def render_linear_regression(prostate):
     st.markdown("---")
 
     # ============= SUMMARY TABLE =============
-    st.markdown("### 📋 Model Summary Table")
+    st.markdown("### Model Summary Table")
 
     summary_data = {
         'Metric': [

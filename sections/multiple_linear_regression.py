@@ -36,7 +36,7 @@ def render_multiple_linear_regression(prostate):
     target = 'lpsa'
 
     st.markdown("---")
-    st.subheader("📊 Feature Selection")
+    st.subheader("Feature Selection")
 
     # ============================================================================
     # QUESTION 1: Best Subset Selection
@@ -99,7 +99,7 @@ def render_multiple_linear_regression(prostate):
     best_k = max(best_models, key=lambda k: best_models[k]['r2_adj'])
     best_overall = best_models[best_k]
 
-    st.success(f"✅ **Best model selected: {best_k} predictors**")
+    st.success(f"**Best model selected: {best_k} predictors**")
     
     col1, col2 = st.columns(2)
     with col1:
@@ -154,7 +154,7 @@ def render_multiple_linear_regression(prostate):
     coef_data = []
     for i, feature in enumerate(best_overall['features']):
         coef = model.coef_[i]
-        impact = "Positive ✅" if coef > 0 else "Negative ❌"
+        impact = "Positive" if coef > 0 else "Negative"
         interpretation = f"A 1-unit increase in {feature} leads to a {coef:.4f} change in log(psa)"
         
         coef_data.append({
@@ -195,10 +195,10 @@ def render_multiple_linear_regression(prostate):
         p_value = 2 * (1 - stats.t.cdf(abs(t_stat), n - best_k - 1))
         
         if p_value < 0.05:
-            conclusion = "✅ Significant (p < 0.05)"
+            conclusion = "Significant (p < 0.05)"
             detail = f"{feature} has a significant impact on lpsa"
         else:
-            conclusion = "❌ Not significant (p ≥ 0.05)"
+            conclusion = "Not significant (p >= 0.05)"
             detail = f"{feature} has no significant impact on lpsa"
         
         test_results.append({
@@ -214,7 +214,7 @@ def render_multiple_linear_regression(prostate):
     st.dataframe(df_tests, use_container_width=True)
     
     # Display details
-    with st.expander("📊 Detailed interpretation"):
+    with st.expander("Detailed interpretation"):
         for i, feature in enumerate(best_overall['features']):
             coef = model.coef_[i]
             se = np.sqrt(var_covar[i+1, i+1])
@@ -278,7 +278,7 @@ def render_multiple_linear_regression(prostate):
     lpsa_pred = model.predict(X_new)[0]
     psa_pred = np.exp(lpsa_pred)
 
-    st.markdown("### 🎯 Prediction result")
+    st.markdown("### Prediction result")
     
     col1, col2 = st.columns(2)
     with col1:
@@ -286,7 +286,7 @@ def render_multiple_linear_regression(prostate):
     with col2:
         st.metric("Predicted PSA", f"{psa_pred:.2f}")
     
-    st.info(f"💡 **Interpretation:** For this patient, the predicted PSA level is approximately **{psa_pred:.2f}**")
+    st.info(f"**Interpretation:** For this patient, the predicted PSA level is approximately **{psa_pred:.2f}**")
     
     st.markdown("---")
-    st.success("✅ Multiple linear regression analysis completed!")
+    st.success("Multiple linear regression analysis completed!")

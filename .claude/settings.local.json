@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"\nimport re\nwith open\\(''linear_regression.py'', ''r'', encoding=''utf-8''\\) as f:\n    lines = f.readlines\\(\\)\n    for i, line in enumerate\\(lines, 1\\):\n        if re.search\\(r''[^\\\\x00-\\\\x7F]'', line\\) and any\\(char in line for char in [''✅'', ''⚠️'', ''✓'', ''➜'', ''📊'', ''📈'', ''📉'', ''🎯'', ''📋'', ''💡'']\\):\n            print\\(f''{i}: {line.rstrip\\(\\)}''\\)\")"
+    ]
+  }
+}

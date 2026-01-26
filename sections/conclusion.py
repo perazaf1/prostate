@@ -34,7 +34,7 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= DATASET OVERVIEW =============
-    st.markdown("### 📊 Dataset Overview")
+    st.markdown("### Dataset Overview")
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
@@ -49,7 +49,7 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= KEY FINDINGS =============
-    st.markdown("### 🔍 Key Findings")
+    st.markdown("### Key Findings")
 
     # Find best predictor
     predictors = ['lvol', 'lwht', 'lbh', 'lpc', 'lage']
@@ -80,7 +80,7 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= MODEL PERFORMANCE =============
-    st.markdown("### 📈 Model Performance")
+    st.markdown("### Model Performance")
 
     # Simple regression
     X_simple = prostate_log[[most_corr_var]].values
@@ -128,12 +128,12 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= MAIN CONCLUSIONS =============
-    st.markdown("### 🎯 Main Conclusions")
+    st.markdown("### Main Conclusions")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("#### ✅ What We Learned")
+        st.markdown("#### What We Learned")
         st.markdown(f"""
         - **{most_corr_var}** is the most important predictor of PSA levels
         - Multiple variables together predict PSA better than any single variable
@@ -142,7 +142,7 @@ def render_conclusion(prostate):
         """)
 
     with col2:
-        st.markdown("#### 💡 Clinical Implications")
+        st.markdown("#### Clinical Implications")
         st.markdown("""
         - These measurements should be prioritized in patient assessment
         - Combined evaluation provides better PSA prediction
@@ -153,7 +153,7 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= LIMITATIONS =============
-    st.markdown("### ⚠️ Limitations")
+    st.markdown("### Limitations")
 
     st.markdown("""
     - **Small sample size** (80 patients) - limits generalizability
@@ -165,7 +165,7 @@ def render_conclusion(prostate):
     st.markdown("---")
 
     # ============= RECOMMENDATIONS =============
-    st.markdown("### 🔮 Recommendations")
+    st.markdown("### Recommendations")
 
     st.markdown("""
     **For future work:**
@@ -180,7 +180,7 @@ def render_conclusion(prostate):
 
     # ============= FINAL SUMMARY =============
     st.success(f"""
-    ### 📝 Final Summary
+    ### Final Summary
 
     **Research Question:** What factors influence PSA levels in prostate cancer patients?
 
@@ -198,14 +198,14 @@ def render_conclusion(prostate):
 
     # ============= THANK YOU =============
     st.markdown("""
-    <div style='text-align: center; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    <div style='text-align: center; padding: 2rem; background: #1E88E5;
                 border-radius: 10px; color: white;'>
-        <h2 style='color: white; margin-bottom: 1rem;'>Thank You!</h2>
+        <h2 style='color: white; margin-bottom: 1rem;'>Thank You</h2>
         <p style='font-size: 1.1rem;'>
             Project completed successfully
         </p>
         <p style='font-size: 0.9rem; font-style: italic;'>
-            Paul-Emile, Ghasper, Adrien • Data Science Project • 2026
+            Paul-Emile, Ghasper, Adrien - Data Science Project - 2026
         </p>
     </div>
     """, unsafe_allow_html=True)

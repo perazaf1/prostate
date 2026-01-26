@@ -17,7 +17,6 @@ from sections.conclusion import render_conclusion
 # ============= PAGE CONFIGURATION =============
 st.set_page_config(
     page_title="Data science project : prostate dataset",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -32,7 +31,7 @@ st.markdown("""
         text-align: center;
         margin-bottom: 1rem;
         padding: 1rem;
-        background: linear-gradient(90deg, #E3F2FD 0%, #BBDEFB 100%);
+        background: #E3F2FD;
         border-radius: 10px;
     }
     .section-header {
@@ -50,7 +49,7 @@ st.markdown("""
         padding-left: 5px;
     }
     .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #1E88E5;
         padding: 1rem;
         border-radius: 10px;
         color: white;
@@ -98,15 +97,15 @@ with st.sidebar:
 
     section = st.radio(
         "Go to section:",
-        ["🏠 Overview", "📈 Data exploration - descriptive statistics", "🔗 Correlations - PCA",
-            "📉 Linear regression", "🎯 Multiple linear regression", "📋 Conlusion"]
+        ["Overview", "Data exploration - descriptive statistics", "Correlations - PCA",
+            "Linear regression", "Multiple linear regression", "Conclusion"]
     )
     st.markdown("---")
-    st.markdown("### 📁 Dataset Info")
+    st.markdown("### Dataset Info")
     st.info(
         f"**Observations:** {prostate.shape[0]}\n\n**Variables:** {prostate.shape[1]}")
     st.markdown("---")
-    st.markdown("### 🔬 Variables")
+    st.markdown("### Variables")
     st.markdown(VARIABLE_DESCRIPTIONS)
 
 # ============= MAIN CONTENT =============
@@ -116,20 +115,20 @@ st.markdown('<p style="text-align: center; color: #666;">Paul-Emile, Ghasper, Ad
             unsafe_allow_html=True)
 
 # ============= RENDER SELECTED SECTION =============
-if section == "🏠 Overview":
+if section == "Overview":
     render_overview(prostate)
 
-elif section == "📈 Data exploration - descriptive statistics":
+elif section == "Data exploration - descriptive statistics":
     render_data_exploration(prostate)
 
-elif section == "🔗 Correlations - PCA":
+elif section == "Correlations - PCA":
     render_pca_analysis(prostate)
 
-elif section == "📉 Linear regression":
+elif section == "Linear regression":
     render_linear_regression(prostate)
 
-elif section == "🎯 Multiple linear regression":
+elif section == "Multiple linear regression":
     render_multiple_linear_regression(prostate)
 
-elif section == "📋 Conlusion":
+elif section == "Conclusion":
     render_conclusion(prostate)

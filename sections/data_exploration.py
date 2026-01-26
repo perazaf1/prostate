@@ -26,8 +26,7 @@ def render_data_exploration(prostate):
                 unsafe_allow_html=True)
 
     st.markdown("### Statistical Summary")
-    st.dataframe(prostate.describe().style.background_gradient(
-        cmap='RdYlGn'), use_container_width=True)
+    st.dataframe(prostate.describe(), use_container_width=True)
     st.markdown("---")
 
     # ============= HISTOGRAMS =============
@@ -105,7 +104,7 @@ def render_data_exploration(prostate):
     st.pyplot(fig)
 
     # ============= INTERPRETATIONS =============
-    with st.expander("📊 View Detailed Interpretation"):
+    with st.expander("View Detailed Interpretation"):
         cols = st.columns(2)
 
         # Display interpretations in a cleaner format
@@ -118,5 +117,5 @@ def render_data_exploration(prostate):
                 st.markdown("---")
 
         # General conclusion
-        st.markdown("### 🎯 General Conclusion")
+        st.markdown("### General Conclusion")
         st.success(GENERAL_CONCLUSION_1.strip())

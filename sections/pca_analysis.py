@@ -57,7 +57,7 @@ def render_pca_analysis(prostate):
     variances = prostate_log[log_variables].var()
 
     # === STEP 1: Calculate and Display Variances ===
-    st.markdown("#### 📊 Step 1: Calculate Variance of Each Log-Transformed Variable")
+    st.markdown("#### Step 1: Calculate Variance of Each Log-Transformed Variable")
 
     variance_df = pd.DataFrame({
         'Variable': log_variables,
@@ -73,8 +73,6 @@ def render_pca_analysis(prostate):
     with col1:
         st.dataframe(
             variance_df.style
-            .background_gradient(cmap='Oranges', subset=['Variance'])
-            .background_gradient(cmap='Blues', subset=['Std Deviation'])
             .format({
                 'Variance': '{:.4f}',
                 'Std Deviation': '{:.4f}',
@@ -85,14 +83,14 @@ def render_pca_analysis(prostate):
         )
 
     with col2:
-        st.markdown("##### 🔢 Summary Statistics")
+        st.markdown("##### Summary Statistics")
         st.metric("Highest Variance", f"{variances.max():.4f}", f"{variances.idxmax()}")
         st.metric("Lowest Variance", f"{variances.min():.4f}", f"{variances.idxmin()}")
         st.metric("Variance Ratio (max/min)", f"{variances.max()/variances.min():.2f}x")
         st.metric("Mean Variance", f"{variances.mean():.4f}")
 
     # === STEP 2: Visualize Variances ===
-    st.markdown("#### 📈 Step 2: Visualize Variance Distribution")
+    st.markdown("#### Step 2: Visualize Variance Distribution")
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5), facecolor='#FAFAFA')
 
@@ -133,23 +131,23 @@ def render_pca_analysis(prostate):
     st.pyplot(fig)
 
     # === STEP 3: Interpret the Results ===
-    st.markdown("#### 🔍 Step 3: Interpret the Variance Results")
+    st.markdown("#### Step 3: Interpret the Variance Results")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("##### 📊 Key Observations")
+        st.markdown("##### Key Observations")
         max_var_idx = variances.idxmax()
         min_var_idx = variances.idxmin()
 
         st.markdown(f"""
 **Variance Hierarchy:**
-1. 🔴 **{variance_df.iloc[0]['Variable']}**: {variance_df.iloc[0]['Variance']:.4f} (highest)
+1. **{variance_df.iloc[0]['Variable']}**: {variance_df.iloc[0]['Variance']:.4f} (highest)
 2. **{variance_df.iloc[1]['Variable']}**: {variance_df.iloc[1]['Variance']:.4f}
 3. **{variance_df.iloc[2]['Variable']}**: {variance_df.iloc[2]['Variance']:.4f}
 4. **{variance_df.iloc[3]['Variable']}**: {variance_df.iloc[3]['Variance']:.4f}
 5. **{variance_df.iloc[4]['Variable']}**: {variance_df.iloc[4]['Variance']:.4f}
-6. 🔵 **{variance_df.iloc[5]['Variable']}**: {variance_df.iloc[5]['Variance']:.4f} (lowest)
+6. **{variance_df.iloc[5]['Variable']}**: {variance_df.iloc[5]['Variance']:.4f} (lowest)
 
 **Disparity:**
 - The highest variance is **{variances.max()/variances.min():.2f}x larger** than the lowest
@@ -157,7 +155,7 @@ def render_pca_analysis(prostate):
         """)
 
     with col2:
-        st.markdown("##### ⚠️ Impact on PCA")
+        st.markdown("##### Impact on PCA")
         st.markdown(f"""
 **Without standardization:**
 - Variables with **high variance** ({max_var_idx}) will dominate PC1
@@ -173,29 +171,29 @@ def render_pca_analysis(prostate):
         """)
 
     # === STEP 4: Standardization Decision ===
-    st.markdown("#### 🎯 Step 4: Should We Standardize Before PCA?")
+    st.markdown("#### Step 4: Should We Standardize Before PCA?")
 
     st.success(f"""
-### ✅ **YES, Standardization is NECESSARY**
+### **YES, Standardization is NECESSARY**
 
 **Justification based on variance analysis:**
 
-1️⃣ **Significant variance disparity detected:**
+**1. Significant variance disparity detected:**
    - Variance ratio (max/min) = **{variances.max()/variances.min():.2f}x**
    - This is above the critical threshold (~2-3x) where standardization becomes essential
    - Without standardization, **{max_var_idx}** would dominate the analysis
 
-2️⃣ **Log transformation alone is insufficient:**
+**2. Log transformation alone is insufficient:**
    - Log transformation reduced skewness and made distributions more normal
    - However, it did NOT equalize the variances across variables
    - Variables still operate on different scales: variance ranges from {variances.min():.4f} to {variances.max():.4f}
 
-3️⃣ **PCA principle requires equal weighting:**
+**3. PCA principle requires equal weighting:**
    - PCA is based on variance maximization
    - Without standardization, PCA optimizes for variables with naturally high variance
    - This violates the principle that all measurements should contribute equally
 
-4️⃣ **Practical interpretation:**
+**4. Practical interpretation:**
    - Standardized PCA allows direct comparison of loadings across variables
    - Each principal component loading has the same interpretation scale
    - Makes it easier to identify which variables truly drive each component
@@ -207,7 +205,7 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
     """)
 
     # Visual comparison
-    st.markdown("##### 📊 Visual Comparison: Effect of Standardization")
+    st.markdown("##### Visual Comparison: Effect of Standardization")
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5), facecolor='#FAFAFA')
 
@@ -226,7 +224,7 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
                color='#4CAF50', alpha=0.7, edgecolor='white', linewidth=1.5)
     axes[1].set_ylim(0, variances.max() * 1.1)
     style_plot(axes[1], "AFTER Standardization", "Variable", "Variance")
-    axes[1].text(0.5, 0.95, 'All variances = 1.0 ✓',
+    axes[1].text(0.5, 0.95, 'All variances = 1.0',
                 transform=axes[1].transAxes, ha='center', va='top',
                 bbox=dict(boxstyle='round', facecolor='#E0FFE0', alpha=0.8),
                 fontsize=11, fontweight='bold')
@@ -259,7 +257,7 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("##### 🔴 Without Standardization")
+        st.markdown("##### Without Standardization")
         var_exp_no_std = pca_no_std.explained_variance_ratio_
         cumsum_no_std = np.cumsum(var_exp_no_std)
 
@@ -271,14 +269,14 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
         st.dataframe(var_df_no_std.style.format({
             'Variance Explained (%)': '{:.2f}',
             'Cumulative (%)': '{:.2f}'
-        }).background_gradient(cmap='Reds', subset=['Variance Explained (%)']),
+        }),
         use_container_width=True)
 
         st.info(f"**PC1 dominates**: {var_exp_no_std[0]*100:.1f}% of variance")
-        st.warning("⚠️ **Problem**: High-variance variables (lbh, lpc) dominate the PCA")
+        st.warning("**Problem**: High-variance variables (lbh, lpc) dominate the PCA")
 
     with col2:
-        st.markdown("##### 🟢 With Standardization")
+        st.markdown("##### With Standardization")
         var_exp_std = pca_std.explained_variance_ratio_
         cumsum_std = np.cumsum(var_exp_std)
 
@@ -290,11 +288,11 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
         st.dataframe(var_df_std.style.format({
             'Variance Explained (%)': '{:.2f}',
             'Cumulative (%)': '{:.2f}'
-        }).background_gradient(cmap='Greens', subset=['Variance Explained (%)']),
+        }),
         use_container_width=True)
 
         st.success(f"**More balanced**: PC1 = {var_exp_std[0]*100:.1f}%, PC2 = {var_exp_std[1]*100:.1f}%")
-        st.info("✅ **Better**: All variables contribute equally")
+        st.info("**Better**: All variables contribute equally")
 
     # Scree plots comparison
     st.markdown("#### Scree Plots: Variance Explained by Each Component")
@@ -319,7 +317,7 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
     st.pyplot(fig)
 
     st.markdown("---")
-    st.markdown("#### 📊 Detailed Analysis: PCA with Standardization")
+    st.markdown("#### Detailed Analysis: PCA with Standardization")
     st.info("**From now on, we analyze the PCA results WITH standardization (recommended approach)**")
 
     # Principal Component Loadings
@@ -336,8 +334,7 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
     col1, col2 = st.columns([1, 1])
 
     with col1:
-        st.dataframe(loadings_df.style.format('{:.4f}')
-                     .background_gradient(cmap='RdBu_r', vmin=-1, vmax=1),
+        st.dataframe(loadings_df.style.format('{:.4f}'),
                      use_container_width=True)
 
     with col2:
@@ -367,12 +364,12 @@ This ensures each variable has **mean = 0** and **variance = 1** before analysis
         st.pyplot(fig)
 
     # Interpretation of loadings
-    st.markdown("##### 🔍 Interpretation of PC1 and PC2 Loadings")
+    st.markdown("##### Interpretation of PC1 and PC2 Loadings")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("**📈 Principal Component 1 (PC1)**")
+        st.markdown("**Principal Component 1 (PC1)**")
         st.markdown(f"*Explains {var_exp_std[0]*100:.2f}% of total variance*")
 
         # Find variables with highest absolute loadings
@@ -394,7 +391,7 @@ This component represents the **overall prostate cancer severity/progression** d
         """)
 
     with col2:
-        st.markdown("**📉 Principal Component 2 (PC2)**")
+        st.markdown("**Principal Component 2 (PC2)**")
         st.markdown(f"*Explains {var_exp_std[1]*100:.2f}% of total variance*")
 
         # Find variables with highest absolute loadings
@@ -414,7 +411,7 @@ This component captures **variation orthogonal to PC1**, representing secondary 
         """)
 
     # Biplot
-    st.markdown("##### 🎯 Biplot: Observations and Variable Contributions")
+    st.markdown("##### Biplot: Observations and Variable Contributions")
     st.caption("Visualizes both observations (points) and variables (arrows) in the PC1-PC2 space")
 
     fig, ax = plt.subplots(figsize=(12, 8), facecolor='#FAFAFA')
@@ -455,7 +452,7 @@ This component captures **variation orthogonal to PC1**, representing secondary 
     plt.tight_layout()
     st.pyplot(fig)
 
-    st.markdown("#### 🎯 Final Conclusion on PCA")
+    st.markdown("#### Final Conclusion on PCA")
     st.success("""
 **Key Findings:**
 

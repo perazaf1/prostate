@@ -9,8 +9,7 @@ COLORS = {
     'secondary': '#26C6DA',
     'accent': '#FF6F00',
     'teal': '#00897B',
-    'purple': '#7E57C2',
-    'gradient': ['#667eea', '#764ba2']
+    'purple': '#7E57C2'
 }
 
 # ============= PLOT STYLE CONFIGURATION =============
