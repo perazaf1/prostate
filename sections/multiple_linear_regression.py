@@ -4,6 +4,8 @@ Confidence intervals section (to be implemented).
 import streamlit as st
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
 from itertools import combinations
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
@@ -34,6 +36,53 @@ def render_multiple_linear_regression(prostate):
     # Transformed variables for analysis
     features = ['lvol', 'lwht', 'age', 'lbh', 'lpc']
     target = 'lpsa'
+
+    # ============================================================================
+    # MULTICOLLINEARITY ANALYSIS - Correlation Heatmap
+    # ============================================================================
+    st.markdown("### Multicollinearity Analysis")
+    st.caption("Correlation heatmap to detect relationships between predictor variables")
+    
+    # Create correlation matrix for all variables
+    all_vars = features + [target]
+    corr_matrix = prostate[all_vars].corr()
+    
+    # Create heatmap
+    fig, ax = plt.subplots(figsize=(10, 8), facecolor='#FAFAFA')
+    
+    mask = np.triu(np.ones_like(corr_matrix, dtype=bool), k=1)
+    
+    sns.heatmap(corr_matrix, 
+                annot=True, 
+                fmt=".2f", 
+                cmap="RdBu_r",
+                vmin=-1, 
+                vmax=1,
+                center=0,
+                square=True,
+                linewidths=2,
+                cbar_kws={"label": "Correlation coefficient", "shrink": 0.8},
+                annot_kws={"size": 11, "weight": "bold"},
+                ax=ax)
+    
+    ax.set_title("Correlation Matrix - Multicollinearity Detection", 
+                 fontsize=14, fontweight='bold', color='#1565C0', pad=15)
+    
+    plt.tight_layout()
+    st.pyplot(fig)
+    
+    # Interpretation
+    with st.expander("📊 Interpretation of Multicollinearity"):
+        st.markdown("""
+        **Why check for multicollinearity?**
+        - High correlation between predictors can **destabilize** coefficient estimates
+        - It inflates standard errors, making hypothesis tests unreliable
+        - A correlation > 0.7 between two predictors may indicate problematic multicollinearity
+        
+        **Key observations:**
+        - Variables with high mutual correlation may provide **redundant** information
+        - This helps justify the use of **feature selection** methods like Best Subset Selection
+        """)
 
     st.markdown("---")
     st.subheader("Feature Selection")
