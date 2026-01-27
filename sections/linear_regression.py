@@ -442,59 +442,27 @@ def render_linear_regression(prostate):
 
     st.markdown("---")
 
-    # ============= VISUALIZATIONS =============
-    st.markdown("### Visualizations")
+    # ============= VISUALIZATION =============
+    st.markdown("### Simple Linear Regression Visualization")
 
-    # Create figure with subplots
-    fig = plt.figure(figsize=(15, 10), facecolor='#FAFAFA')
+    # Create single figure with scatter plot and regression line
+    fig, ax = plt.subplots(figsize=(10, 6), facecolor='#FAFAFA')
 
-    # 1. Scatter plot with regression line
-    ax1 = plt.subplot(2, 2, 1)
-    ax1.scatter(X, y, color=COLORS['primary'], alpha=0.6, s=60,
-                edgecolors='white', linewidth=0.5, label='Observed data')
-    ax1.plot(X, y_pred, color=COLORS['accent'], linewidth=2.5,
-             label=f'Regression: y = {beta_0:.3f} + {beta_1:.3f}x')
-    ax1.legend(loc='upper left', frameon=True, fancybox=True, shadow=True)
-    style_plot(ax1, f'Simple Linear Regression', most_corr_var, 'lpsa')
+    # Scatter plot with regression line
+    ax.scatter(X, y, color=COLORS['primary'], alpha=0.6, s=60,
+               edgecolors='white', linewidth=0.5, label='Observed data')
+    ax.plot(X, y_pred, color=COLORS['accent'], linewidth=2.5,
+            label=f'Regression: y = {beta_0:.3f} + {beta_1:.3f}x')
+    ax.legend(loc='upper left', frameon=True, fancybox=True, shadow=True)
+    style_plot(ax, f'Simple Linear Regression: lpsa ~ {most_corr_var}', most_corr_var, 'lpsa')
 
     # Add R² annotation
-    ax1.text(0.05, 0.95, f'R² = {r_squared:.4f}',
-             transform=ax1.transAxes, fontsize=11, fontweight='bold',
-             verticalalignment='top', bbox=dict(boxstyle='round',
-             facecolor='wheat', alpha=0.5))
+    ax.text(0.05, 0.95, f'R² = {r_squared:.4f}',
+            transform=ax.transAxes, fontsize=12, fontweight='bold',
+            verticalalignment='top', bbox=dict(boxstyle='round',
+            facecolor='wheat', alpha=0.5))
 
-    # 2. Residuals plot
-    ax2 = plt.subplot(2, 2, 2)
-    ax2.scatter(y_pred, residuals, color=COLORS['secondary'], alpha=0.6, s=60,
-                edgecolors='white', linewidth=0.5)
-    ax2.axhline(y=0, color=COLORS['accent'], linestyle='--', linewidth=2)
-    style_plot(ax2, 'Residuals vs Fitted Values', 'Fitted Values', 'Residuals')
-
-    # 3. Q-Q plot (normality of residuals)
-    ax3 = plt.subplot(2, 2, 3)
-    stats.probplot(residuals, dist="norm", plot=ax3)
-    ax3.get_lines()[0].set_color(COLORS['primary'])
-    ax3.get_lines()[0].set_alpha(0.6)
-    ax3.get_lines()[0].set_markersize(6)
-    ax3.get_lines()[1].set_color(COLORS['accent'])
-    ax3.get_lines()[1].set_linewidth(2)
-    style_plot(ax3, 'Q-Q Plot (Residual Normality)', 'Theoretical Quantiles', 'Sample Quantiles')
-
-    # 4. Histogram of residuals
-    ax4 = plt.subplot(2, 2, 4)
-    ax4.hist(residuals, bins=15, color=COLORS['purple'], alpha=0.7,
-             edgecolor='white', linewidth=1.2, density=True)
-
-    # Overlay normal distribution
-    xmin, xmax = ax4.get_xlim()
-    x = np.linspace(xmin, xmax, 100)
-    p = stats.norm.pdf(x, np.mean(residuals), np.std(residuals))
-    ax4.plot(x, p, color=COLORS['accent'], linewidth=2.5,
-             label='Normal Distribution')
-    ax4.legend(loc='upper right')
-    style_plot(ax4, 'Residual Distribution', 'Residuals', 'Density')
-
-    plt.tight_layout(pad=2.5)
+    plt.tight_layout()
     st.pyplot(fig)
 
     st.markdown("""
